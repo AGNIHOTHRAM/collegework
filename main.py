@@ -55,3 +55,16 @@ for year, attendees in attendance_by_year.items():
             writer.writerows(attendees)
 
         print(f"Attendance data for {year} saved to '{output_filename}'")
+
+
+for year, attendees in attendance_by_year.items():
+        output_filename = f"attendance_{year}.csv"
+        with open(output_filename, 'w', newline='', encoding='utf-8-sig') as outfile:
+            fieldnames = attendees[0].keys()
+            writer = csv.DictWriter(outfile, fieldnames=fieldnames)
+
+            writer.writeheader()
+            attendees = sorted(attendees, key=lambda k: k['Attendee Code'])
+            writer.writerows(attendees)
+
+        print(f"Attendance data for {year} saved to '{output_filename}'")
